@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدمات التسجيل الإلكتروني - جامعة الزقازيق</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#7ec8f0 0%,#3a9ad9 30%,#1a6bbf 70%,#1a5fa8 100%);min-height:100vh;}
+
+/* ===== LOGIN ===== */
+#loginPage{display:flex;flex-direction:column;min-height:100vh;}
+.lp-header{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;}
+.lp-help-btn{width:48px;height:48px;background:white;display:flex;align-items:center;justify-content:center;font-size:26px;color:#555;font-weight:bold;cursor:pointer;flex-shrink:0;}
+.lp-header-titles{text-align:center;flex:1;padding:0 10px;}
+.lp-header-titles h1{color:white;font-size:clamp(16px,4vw,22px);font-weight:400;font-family:Verdana,sans-serif;text-shadow:1px 1px 3px rgba(0,0,0,.5);margin-bottom:4px;}
+.lp-header-titles h2{color:#c8dff5;font-size:clamp(13px,3vw,18px);font-weight:400;font-family:Verdana,sans-serif;}
+.lp-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:20px 12px;}
+.lp-container{background:#e0e0e0;border:1px solid #bbb;width:100%;max-width:600px;box-shadow:2px 2px 8px rgba(0,0,0,.3);padding-bottom:20px;}
+.lp-fb-bar{background:#e8e8e8;border-bottom:1px solid #ccc;padding:6px 10px;text-align:right;font-size:12px;display:flex;align-items:center;justify-content:flex-end;gap:5px;}
+.lp-fb-bar a{color:#333;text-decoration:none;font-size:12px;}
+.lp-form-box{margin:14px auto;width:90%;border:1px solid #aaa;background:#efefef;padding:14px 16px;}
+.lp-form-title{font-size:13px;font-weight:bold;color:#111;text-align:right;margin-bottom:10px;}
+.lp-field{margin-bottom:8px;display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap;}
+.lp-field label{font-size:12px;color:#222;white-space:nowrap;min-width:60px;text-align:right;}
+.lp-field input{flex:1;min-width:140px;max-width:220px;padding:4px 6px;border:1px solid #666;font-size:12px;background:white;font-family:Tahoma,Arial,sans-serif;direction:ltr;height:24px;}
+.lp-field input:focus{outline:1px solid #1f5c9c;}
+.lp-btn-row{text-align:center;margin:10px 0 4px;}
+.lp-submit{background:linear-gradient(180deg,#f0f0f0 0%,#d4d4d4 100%);border:1px solid #888;padding:4px 22px;font-size:12px;cursor:pointer;font-family:Tahoma,Arial,sans-serif;color:#111;height:26px;}
+.lp-submit:hover{background:linear-gradient(180deg,#e0e0e0 0%,#c0c0c0 100%);}
+.lp-links{text-align:center;margin-top:8px;padding:0 10px;}
+.lp-links a{display:block;color:#0000cc;font-size:12px;text-decoration:underline;margin-bottom:4px;cursor:pointer;}
+.lp-announce{margin:12px 16px 0;background:#003a8c;padding:8px;border:1px solid #002060;}
+.lp-announce-inner{background:white;border-radius:8px;padding:16px;font-size:12px;line-height:2;text-align:center;}
+.lp-announce-inner p{margin-bottom:2px;}
+.ann-red{color:red;font-weight:bold;}
+.ann-blue{color:#0000cc;text-decoration:underline;}
+.error-msg{color:red;font-size:12px;text-align:center;margin-top:6px;display:none;}
+.lp-footer{background:#1f5c9c;border-top:2px solid #14407a;padding:7px;text-align:center;font-size:11px;color:#c8dff5;margin-top:auto;}
+
+/* ===== RESULT PAGE ===== */
+#resultPage{display:none;min-height:100vh;background:#1f5a9e;}
+.outer-wrap{max-width:1280px;margin:auto;background:#f4f4f4;border:1px solid #9a9a9a;}
+.portal-header{background:#2b67b2;color:white;padding:10px 12px;border-bottom:2px solid #1a4a8a;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.header-photo{width:52px;height:60px;border:2px solid white;background:#4a7fc0;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.header-center{text-align:center;flex:1;min-width:180px;}
+.header-center h1{font-size:clamp(13px,2.5vw,17px);font-weight:bold;margin-bottom:3px;}
+.header-center h2{font-size:clamp(11px,2vw,13px);font-weight:normal;margin-bottom:6px;}
+.header-info{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+.h-info-item{font-size:clamp(10px,1.8vw,12px);text-align:center;}
+.h-info-item span{display:block;opacity:.8;}
+.h-info-item strong{font-size:clamp(11px,2vw,13px);}
+.logout-small{background:#c0392b;color:white;border:1px solid #922b21;padding:4px 10px;cursor:pointer;font-family:inherit;font-size:12px;white-space:nowrap;}
+.content-area{display:flex;}
+.sidebar{width:140px;flex-shrink:0;background:#ececec;border-left:1px solid #b8b8b8;}
+.sidebar-title{background:#2b67b2;color:white;font-size:12px;padding:6px 8px;font-weight:bold;text-align:center;}
+.sidebar a{display:block;padding:7px 8px;font-size:12px;color:#0000cc;text-decoration:underline;border-bottom:1px solid #b8b8b8;cursor:pointer;}
+.sidebar a:hover{background:#dde;}
+.doc-area{flex:1;background:#a9a9a9;overflow-x:auto;}
+.pdf-toolbar{background:#a9a9a9;border-bottom:1px solid #888;padding:4px 6px;display:flex;align-items:center;gap:4px;height:32px;flex-wrap:wrap;}
+.pdf-toolbar button{background:#d4d0c8;border:1px solid #888;padding:2px 6px;font-size:11px;cursor:pointer;font-family:inherit;height:22px;}
+.pdf-toolbar select{font-size:11px;height:22px;border:1px solid #888;background:#d4d0c8;padding:0 3px;}
+.pdf-toolbar input{width:32px;height:22px;border:1px solid #888;text-align:center;font-size:11px;background:white;}
+.pdf-toolbar span{font-size:11px;color:#333;}
+.tb-sep{width:1px;height:20px;background:#888;margin:0 2px;}
+.doc-page{background:white;margin:10px auto;width:96%;max-width:900px;border:1px solid #ccc;padding:clamp(12px,3vw,28px) clamp(12px,3vw,32px);box-shadow:1px 1px 4px rgba(0,0,0,.2);font-family:'Times New Roman',serif;font-size:clamp(11px,1.8vw,14px);color:#000;}
+.doc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;gap:8px;}
+.doc-logo{width:80px;height:80px;background:#f0f0f0;border:1px solid #ccc;display:flex;align-items:flex-start;justify-content:flex-end;flex-shrink:0;padding:4px;}
+.doc-title-center{text-align:center;flex:1;}
+.doc-title-center h3{font-size:clamp(12px,2vw,15px);font-weight:bold;margin-bottom:3px;text-decoration:underline;}
+.doc-title-center p{font-size:clamp(11px,1.8vw,13px);}
+.stu-info-box{border:1px solid #000;padding:8px 10px;margin-bottom:10px;}
+.stu-info-box h4{font-size:clamp(11px,1.8vw,13px);font-weight:bold;border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:8px;}
+.stu-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;}
+.stu-row{display:flex;gap:4px;font-size:clamp(10px,1.6vw,12px);flex-wrap:wrap;}
+.stu-key{font-weight:bold;white-space:nowrap;}
+.summary-box{border:1px solid #000;margin-bottom:10px;font-size:clamp(10px,1.6vw,12px);overflow-x:auto;}
+.summary-box table{width:100%;border-collapse:collapse;min-width:360px;}
+.summary-box td{border:1px solid #000;padding:4px 6px;text-align:center;}
+.summary-box th{border:1px solid #000;padding:4px 6px;background:#ddd;font-weight:bold;text-align:center;font-size:clamp(10px,1.6vw,11px);}
+.courses-wrap{overflow-x:auto;}
+.courses-table{width:100%;border-collapse:collapse;font-size:clamp(10px,1.5vw,12px);margin-top:8px;min-width:480px;}
+.courses-table th{border:1px solid #000;padding:4px 3px;background:#ddd;font-weight:bold;text-align:center;}
+.courses-table td{border:1px solid #000;padding:3px 4px;text-align:center;}
+.courses-table tr:nth-child(even) td{background:white;}
+.pass{color:green;}.fail{color:red;}
+.term-header-bar{background:#ddd;border:1px solid #000;border-bottom:none;padding:6px 10px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:clamp(10px,1.6vw,12px);font-weight:bold;margin-top:14px;}
+.term-header-bar span{font-weight:normal;}
+.term-block{margin-bottom:6px;}
+.doc-footer{margin-top:14px;font-size:clamp(10px,1.5vw,11px);text-align:center;color:#666;border-top:1px solid #ccc;padding-top:8px;}
+@media(max-width:600px){.sidebar{display:none;}.mobile-menu{display:flex!important;}}
+.mobile-menu{display:none;background:#ececec;border-bottom:1px solid #b8b8b8;overflow-x:auto;white-space:nowrap;padding:0;}
+.mobile-menu a{display:inline-block;padding:7px 12px;font-size:11px;color:#0000cc;text-decoration:underline;border-left:1px solid #b8b8b8;}
+</style>
+</head>
+<body>
+
+<script>
+const students = {
+  "30803011310397":{
+    password:"29112025101501",
+    info:{nationalId:"30803011310397",name:"عبدالرحمن وسام جمال ابراهيم عوض الله",code:"29112025101501",enrollYear:"2025",program:"لائحة برنامج بكالوريوس الطب والجراحة 2024",service:"خدمات التسجيل الإلكتروني",semester:"الفصل الدراسي الأول",year:"2025-2026",level:"المستوى الأول",dept:"الطب البشري",birthdate:"",nationality:"مصري",status:"منتظم",gpa:"79.938",grade:"B",ratio:"0.000",totalHours:"647.500",passedHours:"60"},
+    term1info:{totalHours:"287.000",passedHours:"30",gpa:"70.865",grade:"C",ratio:"0.000",status:"منتظم"},
+    term2info:{totalHours:"304.000",passedHours:"30",gpa:"75.061",grade:"B",ratio:"0.000",status:"منتظم"},
+    courses:[
+      {code:"UNI-101",name:"حقوق الإنسان ومكافحة الفساد والقضايا المجتمعية",credit:0,lecture:1,practical:9,hours:15,max:15,min:9,total:14.00,grade:"اجتياز",result:"اجتياز"},
+      {code:"MED-102",name:"Principles of medicine study & medical terminology",credit:0,lecture:2,practical:18,hours:30,max:30,min:18,total:29.00,grade:"اجتياز",result:"اجتياز"},
+      {code:"MED-103",name:"Basic Structure and Function",credit:0,lecture:12,practical:108,hours:180,max:180,min:108,total:119.00,grade:"جيد",result:"جيد"},
+      {code:"MED-104",name:"Musculoskeletal & Integumentary systems",credit:0,lecture:12,practical:108,hours:180,max:180,min:108,total:130.00,grade:"جيد",result:"جيد"},
+      {code:"MED-105",name:"Professional practice I: professionalism",credit:0,lecture:3,practical:27,hours:45,max:45,min:27,total:38.00,grade:"جيد جدا",result:"جيد جدا"},
+    ],
+    courses2:[
+      {code:"MED-106",name:"Cardiopulmonary systems",credit:0,lecture:12,practical:108,hours:180,max:180,min:108,total:126.00,grade:"جيد",result:"جيد"},
+      {code:"MED-107",name:"Digestive system & Nutrition",credit:0,lecture:12,practical:108,hours:180,max:180,min:108,total:136.00,grade:"جيد جدا",result:"جيد جدا"},
+      {code:"MED-108",name:"Professional practice II: basic clinical skills 1",credit:0,lecture:3,practical:27,hours:45,max:45,min:27,total:42.00,grade:"ممتاز",result:"ممتاز"},
+      {code:"E-109",name:"Student selected component (SSC) (elective) I",credit:0,lecture:3,practical:22.5,hours:45,max:45,min:22.5,total:45.00,grade:"اجتياز",result:"اجتياز"},
+    ]
+  },
+  "30705041301498":{
+    password:"29112025101587",
+    info:{nationalId:"30705041301498",name:"كريم مدحت محمود لطفي حسن حسن",code:"29112025101587",enrollYear:"2025",program:"لائحة برنامج بكالوريوس الطب والجراحة 2024",service:"خدمات التسجيل الإلكتروني",semester:"الفصل الدراسي الأول",year:"2025-2026",level:"المستوى الأول",dept:"الطب البشري",birthdate:"",nationality:"مصري",status:"منتظم",gpa:"79.938",grade:"B",ratio:"0.000",totalHours:"647.500",passedHours:"60"},
+    term1info:{totalHours:"287.000",passedHours:"30",gpa:"82.136",grade:"B",ratio:"0.000",status:"منتظم"},
+    term2info:{totalHours:"304.000",passedHours:"30",gpa:"75.061",grade:"B",ratio:"0.000",status:"منتظم"},
+    courses:[
+      {code:"UNI-101",name:"حقوق الإنسان ومكافحة الفساد والقضايا المجتمعية",credit:0,lecture:1,practical:9,hours:15,max:15,min:9,total:13.00,grade:"اجتياز",result:"اجتياز"},
+      {code:"MED-102",name:"Principles of medicine study & medical terminology",credit:0,lecture:2,practical:18,hours:30,max:30,min:18,total:18.00,grade:"اجتياز",result:"اجتياز"},
+      {code:"MED-103",name:"Basic Structure and Function",credit:0,lecture:12,practical:108,hours:180,max:180,min:108,total:145.00,grade:"جيد جدا",result:"جيد جدا"},
+      {code:"MED-104",name:"Musculoskeletal & Integumentary systems",credit:0,lecture:12,practical:108,hours:180,max:180,min:108,total:134.00,grade:"جيد",result:"جيد"},
+      {code:"MED-105",name:"Professional practice I: professionalism",credit:0,lecture:3,practical:27,hours:45,max:45,min:27,total:27.00,grade:"اجتاز ",result:"اجتاز "},
+    ],
+    courses2:[
+      {code:"MED-106",name:"Cardiopulmonary systems",credit:0,lecture:12,practical:108,hours:180,max:180,min:108,total:126.00,grade:"جيد",result:"جيد"},
+      {code:"MED-107",name:"Digestive system & Nutrition",credit:0,lecture:12,practical:108,hours:180,max:180,min:108,total:136.00,grade:"جيد جدا",result:"جيد جدا"},
+      {code:"MED-108",name:"Professional practice II: basic clinical skills 1",credit:0,lecture:3,practical:27,hours:45,max:45,min:27,total:42.00,grade:"ممتاز",result:"ممتاز"},
+      {code:"E-109",name:"Student selected component (SSC) (elective) I",credit:0,lecture:3,practical:22.5,hours:45,max:45,min:22.5,total:45.00,grade:"اجتياز",result:"اجتياز"},
+    ]
+  }
+};
+</script>
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <div class="lp-header">
+    <div class="lp-help-btn">?</div>
+    <div class="lp-header-titles">
+      <h1>خدمات التسجيل الالكترونى</h1>
+      <h2>جامعة الزقازيق</h2>
+    </div>
+    <div style="width:48px"></div>
+  </div>
+
+  <div class="lp-body">
+    <div class="lp-container">
+      <div class="lp-fb-bar">
+        <a href="https://www.facebook.com/ZUMIS.ZU" target="_blank">الصفحة الرسمية لنظم معلومات جامعة الزقازيق</a>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+      </div>
+
+      <div class="lp-form-box">
+        <div class="lp-form-title">بيانات الدخول</div>
+        <div class="lp-field">
+          <input type="text" id="emailInput"/>
+          <label>كود الطالب</label>
+        </div>
+        <div class="lp-field">
+          <input type="password" id="passInput"/>
+          <label>كلمة السر</label>
+        </div>
+        <div class="lp-btn-row">
+          <button class="lp-submit" onclick="login()">تسجيل دخول</button>
+        </div>
+        <p class="error-msg" id="errMsg">بيانات غير صحيحة، يرجى المحاولة مرة أخرى</p>
+      </div>
+
+      <div class="lp-links">
+        <a>للحصول على الكود باستخدام الرقم القومي</a>
+        <a>تسجيل الاستبيان يرجى الضغط هنا</a>
+      </div>
+
+      <div class="lp-announce">
+        <div class="lp-announce-inner">
+          <p>مشروع محو الأمية متطلب من متطلبات التخرج والحصول</p>
+          <p>على الشهادة لمزيد من التفاصيل يجب الدخول على صفحة</p>
+          <p>وحدة تعليم الكبار باسم <span class="ann-red">Talem Kebar</span></p>
+          <p><span class="ann-red">بالفيس بوك</span></p>
+          <p>والموقع الالكترونى للوحدة</p>
+          <p><a class="ann-red" href="https://www.aeu.zu.edu.eg" target="_blank">www.aeu.zu.edu.eg</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lp-footer">
+    جميع الحقوق محفوظة &copy; 2025 &nbsp;|&nbsp; جامعة الزقازيق - القطاع الطبي (الجامعة الأهلية) &nbsp;|&nbsp; إدارة التسجيل الإلكتروني
+  </div>
+</div>
+
+<!-- RESULT PAGE -->
+<div id="resultPage">
+  <div class="outer-wrap">
+    <div class="portal-header">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+        <div class="header-photo"><svg width="30" height="30" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <button class="logout-small" onclick="logout()">خروج</button>
+      </div>
+      <div class="header-center">
+        <h1>خدمات التسجيل الإلكتروني</h1>
+        <h2>جامعة الزقازيق - القطاع الطبي (الجامعة الأهلية)</h2>
+        <div class="header-info">
+          <div class="h-info-item"><span>كود الطالب</span><strong id="h-code"></strong></div>
+          <div class="h-info-item"><span>العام الأكاديمي</span><strong id="h-year"></strong></div>
+          <div class="h-info-item"><span>المستوى</span><strong id="h-level"></strong></div>
+          <div class="h-info-item"><span>الفصل الدراسي</span><strong id="h-sem"></strong></div>
+        </div>
+      </div>
+      <div class="header-photo"><svg width="30" height="30" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+    </div>
+
+    <div class="mobile-menu">
+      <a>بيان الدرجات</a><a>جدول المحاضرات</a><a>الساعات المعتمدة</a>
+      <a>الرسوم الدراسية</a><a>طلبات الطالب</a><a>تغيير كلمة المرور</a>
+    </div>
+
+    <div class="content-area">
+      <div class="sidebar">
+        <div class="sidebar-title">القائمة الرئيسية</div>
+        <a>بيان الدرجات</a><a>جدول المحاضرات</a><a>الساعات المعتمدة</a>
+        <a>الرسوم الدراسية</a><a>طلبات الطالب</a><a>تغيير كلمة المرور</a><a>التواصل مع الإدارة</a>
+      </div>
+
+      <div class="doc-area">
+        <div class="pdf-toolbar">
+          <button>◀</button><button>▶</button>
+          <div class="tb-sep"></div>
+          <span>صفحة</span><input value="1" readonly/><span>من 1</span>
+          <div class="tb-sep"></div>
+          <select><option>100%</option><option>75%</option><option>125%</option></select>
+          <div class="tb-sep"></div>
+          <button>🖨</button><button>💾</button>
+        </div>
+
+        <div class="doc-page">
+          <div class="doc-top">
+            <div class="doc-logo">
+              <svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect width="100" height="100" fill="#e8e8e8" stroke="#bbb" stroke-width="2"/>
+                <rect x="2" y="2" width="96" height="96" fill="white" stroke="#ccc" stroke-width="1"/>
+                <rect x="4" y="4" width="92" height="60" fill="#c8dff5"/>
+                <ellipse cx="35" cy="28" rx="18" ry="11" fill="white"/>
+                <ellipse cx="50" cy="24" rx="14" ry="9" fill="white"/>
+                <ellipse cx="62" cy="29" rx="12" ry="8" fill="white"/>
+                <rect x="4" y="60" width="92" height="36" fill="#5a9e3a"/>
+                <polygon points="80,4 96,4 96,22" fill="#bbb"/>
+                <polygon points="80,4 96,22 80,22" fill="#e0e0e0" stroke="#bbb" stroke-width="1"/>
+              </svg>
+            </div>
+            <div class="doc-title-center">
+              <h3>بيان بدرجات الطالب خلال فترة الدراسة</h3>
+              <p>جامعة الزقازيق - كلية الطب (الجامعة الأهلية)</p>
+            </div>
+            <div class="doc-logo">
+              <svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect width="100" height="100" fill="#e8e8e8" stroke="#bbb" stroke-width="2"/>
+                <rect x="2" y="2" width="96" height="96" fill="white" stroke="#ccc" stroke-width="1"/>
+                <rect x="4" y="4" width="92" height="60" fill="#c8dff5"/>
+                <ellipse cx="35" cy="28" rx="18" ry="11" fill="white"/>
+                <ellipse cx="50" cy="24" rx="14" ry="9" fill="white"/>
+                <ellipse cx="62" cy="29" rx="12" ry="8" fill="white"/>
+                <rect x="4" y="60" width="92" height="36" fill="#5a9e3a"/>
+                <polygon points="80,4 96,4 96,22" fill="#bbb"/>
+                <polygon points="80,4 96,22 80,22" fill="#e0e0e0" stroke="#bbb" stroke-width="1"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="stu-info-box">
+            <h4>بيانات الطالب</h4>
+            <div class="stu-info-grid">
+              <div class="stu-row"><span class="stu-key">اسم الطالب :</span><span id="d-name"></span></div>
+              <div class="stu-row"><span class="stu-key">كود الطالب :</span><span id="d-code"></span></div>
+              <div class="stu-row"><span class="stu-key">الرقم القومي :</span><span id="d-nid"></span></div>
+              <div class="stu-row"><span class="stu-key">عام الالتحاق :</span><span id="d-enroll"></span></div>
+              <div class="stu-row"><span class="stu-key">اللائحة :</span><span id="d-program"></span></div>
+              <div class="stu-row"><span class="stu-key">الخدمة :</span><span id="d-service"></span></div>
+              <div class="stu-row"><span class="stu-key">الفصل الدراسي :</span><span id="d-sem"></span></div>
+              <div class="stu-row"><span class="stu-key">العام الأكاديمي :</span><span id="d-year"></span></div>
+              <div class="stu-row"><span class="stu-key">المستوى :</span><span id="d-level"></span></div>
+              <div class="stu-row"><span class="stu-key">القسم / الشعبة :</span><span id="d-dept"></span></div>
+              <div class="stu-row"><span class="stu-key">الجنسية :</span><span id="d-nat"></span></div>
+              <div class="stu-row"><span class="stu-key">تاريخ الميلاد :</span><span id="d-birth"></span></div>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <table>
+              <tr>
+                <th>المجموع الكلي</th><th>الساعات المجتازة</th><th>النسبة المئوية %</th>
+                <th>التقدير</th><th>النقاط</th><th>حالة القيد</th>
+              </tr>
+              <tr>
+                <td id="d-total"></td><td id="d-passed"></td><td id="d-gpa"></td>
+                <td id="d-grade"></td><td id="d-ratio"></td><td id="d-status"></td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Terms Container: كل فصل بيتحط تحت التاني -->
+          <div id="termsContainer"></div>
+
+          <div class="doc-footer">
+            هذا البيان مستخرج إلكترونياً من نظام التسجيل الإلكتروني لجامعة الزقازيق &nbsp;|&nbsp; تاريخ الاستخراج: <span id="printDate"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentStudent = null;
+
+// بيبني بلوك كامل لفصل دراسي واحد (شريط عنوان + جدول ملخص + جدول مقررات) ويرجعه كـ HTML string
+function buildTermBlock(termInfo, courses, termName, termNumber, studentInfo){
+  const total  = termInfo ? termInfo.totalHours  : '—';
+  const passed = termInfo ? termInfo.passedHours : '—';
+  const gpa    = termInfo ? termInfo.gpa    : '—';
+  const grade  = termInfo ? termInfo.grade  : '—';
+  const ratio  = termInfo ? termInfo.ratio  : '—';
+
+  // صف "تراكمي الفصل" بياخد الأرقام التراكمية العامة (بتتكرر في كل فصل زي الصورة بالظبط)
+  const cumTotal  = studentInfo.totalHours;
+  const cumGpa    = studentInfo.gpa;
+  const cumGrade  = studentInfo.grade;
+  const cumRatio  = studentInfo.ratio;
+  const cumHours  = termInfo && termInfo.cumHours ? termInfo.cumHours : passed;
+
+  let rowsHtml = '';
+  if(!courses || courses.length === 0){
+    rowsHtml = `<tr><td colspan="10" style="text-align:center;padding:16px;color:#999;font-size:13px">لا توجد بيانات لـ ${termName} حتى الآن</td></tr>`;
+  } else {
+    courses.forEach((c,idx)=>{
+      const isFail = ['راسب','راسب لائحة','دور ثان'].includes(c.result);
+      const totalCell = isFail ? '*' : c.total;
+      rowsHtml += `<tr><td>${idx+1}</td><td>${c.code}</td><td style="text-align:right;padding:3px 6px">${c.name}</td><td>${c.max}</td><td>${c.min}</td><td>${c.lecture}</td><td>${c.credit}</td><td>${totalCell}</td><td class="${isFail?'fail':''}">${c.grade}</td><td style="font-size:13px;color:${isFail?'red':'green'}">${isFail?'✗':'√'}</td></tr>`;
+    });
+  }
+
+  return `
+  <div class="term-block">
+    <div class="term-header-bar">
+      <span><strong>العام الأكاديمي:</strong> ${studentInfo.year}</span>
+      <span><strong>المستوى/الفصل:</strong> ${studentInfo.level}/${termName}</span>
+      <span><strong>القسم/الشعبة:</strong> ${studentInfo.dept}</span>
+    </div>
+    <div class="summary-box">
+      <table>
+        <tr>
+          <th>تراكمي الفصل :</th><th>المجموع</th><th>النسبة</th><th>التقدير</th><th>النقاط</th><th>الساعات المجتازة</th>
+        </tr>
+        <tr>
+          <td>${studentInfo.status}</td><td>${cumTotal}</td><td>${cumGpa}</td><td>${cumGrade}</td><td>${cumRatio}</td><td>${cumHours}</td>
+        </tr>
+        <tr>
+          <th>نتيجة الفصل :</th><th>المجموع</th><th>النسبة</th><th>التقدير</th><th>النقاط</th><th>الساعات المجتازة</th>
+        </tr>
+        <tr>
+          <td>${termInfo ? termInfo.status : '—'}</td><td>${total}</td><td>${gpa}</td><td>${grade}</td><td>${ratio}</td><td>${passed}</td>
+        </tr>
+      </table>
+    </div>
+    <div class="courses-wrap">
+      <table class="courses-table">
+        <thead>
+          <tr>
+            <th>#</th><th>كود المقرر</th><th>اسم المقرر</th>
+            <th>عظمى</th><th>صغرى</th><th>ساعات</th><th>نقاط</th><th>درجة</th><th>تقدير</th><th>ناجح</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+// بيرسم كل الفصول (الأول ثم الثاني) تحت بعض جوه termsContainer
+function renderAllTerms(s){
+  const container = document.getElementById('termsContainer');
+  let html = '';
+  html += buildTermBlock(s.term1info, s.courses, 'الفصل الدراسي الأول', 1, s.info);
+  html += buildTermBlock(s.term2info, s.courses2, 'الفصل الدراسي الثاني', 2, s.info);
+  container.innerHTML = html;
+}
+
+function login(){
+  const email = document.getElementById('emailInput').value.trim();
+  const pass  = document.getElementById('passInput').value.trim();
+  const s = students[email];
+  if(s && s.password===pass){
+    document.getElementById('errMsg').style.display='none';
+    showResult(s);
+  } else {
+    document.getElementById('errMsg').style.display='block';
+  }
+}
+
+function showResult(s){
+  currentStudent = s;
+  const i = s.info;
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('resultPage').style.display='block';
+  document.getElementById('h-code').textContent  = i.code;
+  document.getElementById('h-year').textContent  = i.year;
+  document.getElementById('h-level').textContent = i.level;
+  document.getElementById('h-sem').textContent   = i.semester;
+  document.getElementById('d-name').textContent    = i.name;
+  document.getElementById('d-code').textContent    = i.code;
+  document.getElementById('d-nid').textContent     = i.nationalId;
+  document.getElementById('d-enroll').textContent  = i.enrollYear;
+  document.getElementById('d-program').textContent = i.program;
+  document.getElementById('d-service').textContent = i.service;
+  document.getElementById('d-sem').textContent     = i.semester;
+  document.getElementById('d-year').textContent    = i.year;
+  document.getElementById('d-level').textContent   = i.level;
+  document.getElementById('d-dept').textContent    = i.dept;
+  document.getElementById('d-nat').textContent     = i.nationality;
+  document.getElementById('d-birth').textContent   = i.birthdate;
+  document.getElementById('d-total').textContent   = i.totalHours;
+  document.getElementById('d-passed').textContent  = i.passedHours;
+  document.getElementById('d-gpa').textContent     = i.gpa;
+  document.getElementById('d-grade').textContent   = i.grade;
+  document.getElementById('d-ratio').textContent   = i.ratio;
+  document.getElementById('d-status').textContent  = i.status;
+  renderAllTerms(s);
+}
+
+function logout(){
+  document.getElementById('loginPage').style.display='flex';
+  document.getElementById('resultPage').style.display='none';
+  document.getElementById('emailInput').value='';
+  document.getElementById('passInput').value='';
+}
+</script>
+</body>
+</html>
